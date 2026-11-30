@@ -1,7 +1,6 @@
 node_modules/
+dist/
 coverage/
+*.js.map
 .env
-.env.staging
-.env.preprod
-.env.prod
-*.log
+.env.local
