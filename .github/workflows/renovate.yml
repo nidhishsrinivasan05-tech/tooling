@@ -1,22 +1,22 @@
-name: Renovate
+name: Renovate Bot
 
 on:
   schedule:
-    - cron: '0 5 * * 1'
+    - cron: "0 3 * * 1"
 
   workflow_dispatch:
     inputs:
       log_level:
-        description: "Log level"
+        description: "Renovate log level"
         required: false
         default: "info"
         type: choice
         options:
-          - info
           - debug
+          - info
           - warn
       ignore_schedule:
-        description: "Ignore schedule (open PRs immediately)"
+        description: "Ignore schedule (open PRs immediatly)"
         required: false
         default: "true"
         type: choice
@@ -37,3 +37,13 @@ jobs:
         uses: renovatebot/github-action@v46.1.2
         with:
           configurationFile: renovate.json
+          token: ${{ secrets.RENOVATE_TOKEN }}
+          # Allow RENOVATE_* and LOG_LEVEL env vars to pass through to the container
+          # without this regex, only the token is forwarded
+          env-regex: "^(RENOVATE_|LOG_LEVEL)"
+        env:
+          LOG_LEVEL: ${{ github.event.inputs.log_level }}
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # When triggered manually, with ignore_schedule = true, null out the schedule
+          # so that PRs open immediatly. On cron runs this is {} (no-op)
+          RENOVATE_FORCE: ${{ github.event.inputs.ignore_schedule == 'true' && '{"schedule":null}' || '{}'}}
