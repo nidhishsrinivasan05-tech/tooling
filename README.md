@@ -1,53 +1,50 @@
-# Collaborative Tooling — Node.js + MongoDB Multi-Env App
+# Collaborative Tooling — G2 Assignment
 
-A clean Node.js + Express + MongoDB CRUD application with dynamic multi-environment configuration (`staging`, `preprod`, `prod`), Husky + Commitlint enforcement, Git Flow branching, and a GitHub Actions CI/CD pipeline.
+Student repository for the EPITA **Collaborative Tooling** course.
 
-## Project Structure
+**Student:** Nidhish Srinivasan  
+**Class:** G2  
 
-```text
-├── .github/workflows/ci-cd.yml    # CI/CD pipeline (quality, test, build, deploy)
-├── .husky/                        # Git hooks (pre-commit, commit-msg)
-├── docs/pipeline-design.md        # Pipeline architecture, rationale & scenarios
-├── src/
-│   ├── config/
-│   │   ├── environments/          # staging.js, preprod.js, prod.js
-│   │   ├── env.js                 # Dynamic environment loader
-│   │   └── database.js            # MongoDB connection helper
-│   ├── controllers/               # HTTP request handlers
-│   ├── models/                    # Mongoose Booking model
-│   ├── routes/                    # Express CRUD routes
-│   ├── services/                  # Booking CRUD service layer
-│   ├── app.js                     # Express app factory
-│   └── server.js                  # Application entrypoint
-└── tests/                         # Jest unit tests
-```
+---
 
-## Dynamic Environment Configuration
+## What this repository contains
 
-Set `NODE_ENV` to `staging`, `preprod`, or `prod` (defaults to `staging`).  
-`src/config/env.js` dynamically loads `.env.<env>` (if present) and `src/config/environments/<env>.js`:
+1. **Git Flow & Quality Hooks:**
+   - Pre-commit and commit-msg enforcement using **Husky** and **Commitlint** (`@commitlint/config-conventional`).
+   - Code formatting checked with **Prettier** and linted with **ESLint**.
+   - TypeScript compilation and testing with **Jest** + coverage reports.
 
-```bash
-npm run start:staging
-npm run start:preprod
-npm run start:prod
-```
+2. **GitHub Actions CI/CD Pipeline:**
+   - `.github/workflows/ci.yml`: Runs on push and PRs (`quality`, `build-and-test`, `deploy`, and `release`).
+   - Architecture, trade-offs, and scenario answers documented in [`docs/pipeline-design.md`](./docs/pipeline-design.md).
 
-Copy `.env.<env>.example` to `.env.<env>` to override `PORT`, `MONGO_URI`, or `LOG_LEVEL`.
+3. **Automated Dependency Management:**
+   - Configured **Renovate Bot** (`renovate.json` and `.github/workflows/renovate.yml`) with automated schedule, PR groupings, and Dependency Dashboard.
 
-## API Endpoints (`/api/bookings`)
+4. **Semantic Release:**
+   - Automated semantic versioning and release notes using `.releaserc.json` and GitHub Actions.
 
-- `GET /health` — Health check & active environment
-- `POST /api/bookings` — Create a booking
-- `GET /api/bookings` — List all bookings
-- `GET /api/bookings/:id` — Get booking by ID
-- `PUT /api/bookings/:id` — Update booking by ID
-- `DELETE /api/bookings/:id` — Delete booking by ID
+---
 
-## Quality & Testing
+## Local Development
 
 ```bash
-npm run lint
+# Install dependencies
+npm ci
+
+# Run formatting check
 npm run format:check
+
+# Run linter
+npm run lint
+
+# Build TypeScript
+npm run build
+
+# Run unit tests with coverage
 npm test
 ```
+
+## Useful Links
+- [Pipeline Architecture & Decision Rationale](./docs/pipeline-design.md)
+- [Branching Rules](./BranchRules.md)
